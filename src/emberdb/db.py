@@ -107,8 +107,10 @@ class EmberDB:
 
     def _save_manifest(self) -> None:
         tmp = self.path / (self.MANIFEST + ".tmp")
-        tmp.write_text(json.dumps({"next_id": self._next_id, "tables": self._table_ids}))
-        with open(tmp, "rb") as fh:
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump({"next_id": self._next_id, "tables": self._table_ids}, fh)
+            fh.flush()
+            # fsync through the writable handle: Windows rejects fsync on read-only handles
             os.fsync(fh.fileno())
         os.replace(tmp, self.path / self.MANIFEST)
 
