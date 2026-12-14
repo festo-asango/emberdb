@@ -6,6 +6,7 @@ python examples/benchmark.py --n 100000
 from __future__ import annotations
 
 import argparse
+import itertools
 import random
 import tempfile
 import time
@@ -48,7 +49,7 @@ def main() -> None:
         def scans():
             for _ in range(1000):
                 start = keys[rng.randrange(n)]
-                for _ in zip(range(100), db.scan(start)):
+                for _ in itertools.islice(db.scan(start), 100):
                     pass
 
         timed("sequential put", n, writes)
