@@ -9,7 +9,7 @@ description = "A persistent LSM-tree key/value store in pure Python"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "sharp-boy799" }]
+authors = [{ name = "Festo Asango" }]
 keywords = ["database", "lsm-tree", "key-value", "storage-engine"]
 classifiers = [
   "Programming Language :: Python :: 3",

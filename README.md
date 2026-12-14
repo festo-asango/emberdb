@@ -2,7 +2,7 @@
 
 **A persistent, crash-safe LSM-tree key/value store, written from scratch in pure Python.**
 
-![CI](https://github.com/sharp-boy799/emberdb/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/festo-asango/emberdb/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -19,7 +19,7 @@ with EmberDB("./data") as db:
     db.put("user:2", '{"name": "Linus"}')
     db.delete("user:2")
 
-    print(db.get("user:1"))           # b'{"name": "Ada"}'
+    print(db.get("user:1"))  # b'{"name": "Ada"}'
     for key, value in db.scan(prefix="user:"):
         print(key, value)
 ```
